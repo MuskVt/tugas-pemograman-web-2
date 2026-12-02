@@ -84,12 +84,6 @@
                     </a>
                 </div>
 
-                {{-- Tombol Pencarian --}}
-                <div class="mb-3">
-                    <input type="text" id="searchProduk" class="form-control"
-                        placeholder="Cari nama produk, atau harga...">
-                </div>
-
                 {{-- TABLE --}}
                 <div class="table-responsive">
 
@@ -110,7 +104,7 @@
                             @forelse ($produks as $produk)
                                 <tr>
                                     <td class="text-center">
-                                        {{ $produks->firstItem() + $loop->index }}
+                                        {{ $loop->iteration }}
                                     </td>
 
                                     <td>{{ $produk->id_produk }}</td>
@@ -150,51 +144,10 @@
 
                     </table>
                 </div>
-                {{-- PAGINATION --}}
-                <div class="d-flex justify-content-between align-items-center mt-3">
-
-                    <span class="text-secondary">
-                        Menampilkan {{ $produks->count() }}
-                        sampai {{ $produks->lastItem() ?? 0 }}
-                        dari {{ $produks->total() }} produk
-                    </span>
-
-                    {{ $produks->links('pagination::bootstrap-5') }}
-
-                </div>
-
-                {{-- FOOTER TABEL YANG MENAMPILKAN TOTAL PRODUK --}}
-                <div class="d-flex justify-content-between
-                    align-items-center mt-3 flex-wrap gap-2">
-
-                    <span class="text-secondary">
-                        Total Produk:
-                        <strong>{{ $produks->count() }}</strong>
-                    </span>
-
-                </div>
 
             </div>
         </div>
 
     </div>
-
-    {{-- Fitur Pencarian --}}
-    <script>
-        document.getElementById('searchProduk')
-            .addEventListener('keyup', function() {
-
-                let keyword = this.value.toLowerCase();
-
-                document.querySelectorAll('#tableProduk tbody tr')
-                    .forEach(function(row) {
-
-                        let content = row.textContent.toLowerCase();
-
-                        row.style.display =
-                            content.includes(keyword) ? '' : 'none';
-                    });
-            });
-    </script>
 
 </x-app>

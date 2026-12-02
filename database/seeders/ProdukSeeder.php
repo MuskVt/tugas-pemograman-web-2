@@ -51,7 +51,7 @@ class ProdukSeeder extends Seeder
             [
                 // baris 5
                 'id_produk' => 'P005',
-                'nama_produk' => 'Susu kemasan',
+                'nama_produk' => 'Minuman',
                 'kategori' => 'Minuman',
                 'harga' => 7000,
             ],

@@ -16,7 +16,7 @@ class KaryawanController extends Controller
             'title' => 'Karyawan',
             // 'karyawans' =>Karyawan::all(),
             // untuk manampilkan data yang baru diatas
-            'karyawans' =>Karyawan::latest()->paginate(15),
+            'karyawans' =>Karyawan::latest()->get()
 
             
             ]);

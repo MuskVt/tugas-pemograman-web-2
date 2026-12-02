@@ -81,7 +81,7 @@
 
                     <a class="nav-link {{ request()->routeIs('produksi.*') ? 'active' : '' }}"
                         href="{{ route('produksi.index') }}">
-                        Produk
+                        Produksi
                     </a>
 
                 </div>

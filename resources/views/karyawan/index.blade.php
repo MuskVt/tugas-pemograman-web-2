@@ -62,6 +62,7 @@
         @session('success')
             <div class="alert alert-success alert-dismissible fade show">
                 {{ session('success') }}
+
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         @endsession
@@ -71,30 +72,20 @@
 
             <div class="card-body p-4">
 
-                {{-- JUDUL --}}
+                {{-- JUDUL DAN TOMBOL CREATE --}}
                 <div class="d-flex justify-content-between
                     align-items-center flex-wrap gap-3 mb-4">
                     <h5 class="fw-bold mb-0" style="color: #19365f;">
                         Daftar Karyawan
                     </h5>
-
-                    {{--   TOMBOL CREATE --}}
                     <a href="{{ route('karyawan.create') }}" class="btn btn-add px-4">
                         + Tambah Karyawan
                     </a>
                 </div>
 
-                {{-- Tombol Pencarian --}}
-                <div class="mb-3">
-                    <input type="text" id="searchKaryawan" class="form-control"
-                        placeholder="Cari nama, NIK, atau jabatan...">
-                </div>
-
                 {{-- TABLE --}}
                 <div class="table-responsive">
-
                     <table class="table table-bordered table-hover mb-0" id="tableKaryawan">
-
                         <thead>
                             <tr>
                                 <th class="text-center">No</th>
@@ -111,17 +102,16 @@
                             @forelse ($karyawans as $karyawan)
                                 <tr>
                                     <td class="text-center">
-                                        {{ $karyawans->firstItem() + $loop->index }}
+                                        {{ $loop->iteration }}
                                     </td>
-
                                     <td>{{ $karyawan->nik }}</td>
                                     <td class="fw-semibold">
                                         {{ $karyawan->name }}
                                     </td>
-
                                     <td>{{ $karyawan->kelamin }}</td>
                                     <td>{{ $karyawan->jabatan }}</td>
                                     <td>{{ $karyawan->tglgabung }}</td>
+
                                     <td class="text-center">
                                         <a href="{{ route('karyawan.edit', $karyawan) }}"
                                             class="btn btn-warning btn-sm">
@@ -153,51 +143,9 @@
 
                     </table>
                 </div>
-                {{-- PAGINATION --}}
-                <div class="d-flex justify-content-between align-items-center mt-3">
-
-                    <span class="text-secondary">
-                        Menampilkan {{ $karyawans->count() }}
-                        sampai {{ $karyawans->lastItem() ?? 0 }}
-                        dari {{ $karyawans->total() }} karyawan
-                    </span>
-
-                    {{ $karyawans->links('pagination::bootstrap-5') }}
-
-                </div>
-
-                {{-- FOOTER TABEL YANG MENAMPILKAN TOTAL KARYAWAN --}}
-                <div class="d-flex justify-content-between
-                    align-items-center mt-3 flex-wrap gap-2">
-
-                    <span class="text-secondary">
-                        Total Karyawan:
-                        <strong>{{ $karyawans->count() }}</strong>
-                    </span>
-
-                </div>
-
             </div>
         </div>
 
     </div>
-
-    {{-- Fitur Pencarian --}}
-    <script>
-        document.getElementById('searchKaryawan')
-            .addEventListener('keyup', function() {
-
-                let keyword = this.value.toLowerCase();
-
-                document.querySelectorAll('#tableKaryawan tbody tr')
-                    .forEach(function(row) {
-
-                        let content = row.textContent.toLowerCase();
-
-                        row.style.display =
-                            content.includes(keyword) ? '' : 'none';
-                    });
-            });
-    </script>
 
 </x-app>

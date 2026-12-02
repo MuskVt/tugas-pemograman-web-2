@@ -30,7 +30,7 @@ sabun mandi
 minyak goreng
 susu kemasan
 
-
+php artisan make:view produk.create
 
 
 
@@ -52,7 +52,7 @@ susu kemasan
     </div>
     @enderror
 
-    bagian produk di perbaiki // done
+    <!-- bagian produk di perbaiki // done -->
 
     ## index ##
 
@@ -236,9 +236,9 @@ susu kemasan
     next bikin ; rab, 2 des 6:18
     <!-- pembuatan --msrcf untuk model 1 dan model 2 -->
 
-    ubah tampilan create dan edit
+    <!-- ubah tampilan create dan edit -->
 
-    read model1 --push
+    <!-- read model1 --push -->
     create model1 --push
     edit model1 --push
     Delete model1 --push
@@ -500,3 +500,116 @@ susu kemasan
         </x-app>
 
     </div>
+
+
+    {{-- Tombol Pencarian --}}
+    <div class="mb-3">
+        <input type="text" id="searchKaryawan" class="form-control" placeholder="Cari nama, NIK, atau jabatan...">
+    </div>
+
+    {{-- PAGINATION --}}
+    <div class="d-flex justify-content-between align-items-center mt-3">
+
+        <span class="text-secondary">
+            Menampilkan {{ $karyawans->count() }}
+            sampai {{ $karyawans->lastItem() ?? 0 }}
+            dari {{ $karyawans->total() }} karyawan
+        </span>
+
+        {{ $karyawans->links('pagination::bootstrap-5') }}
+
+    </div>
+
+    {{-- Fitur Pencarian --}}
+    <script>
+        document.getElementById('searchKaryawan')
+            .addEventListener('keyup', function () {
+
+                let keyword = this.value.toLowerCase();
+
+                document.querySelectorAll('#tableKaryawan tbody tr')
+                    .forEach(function (row) {
+
+                        let content = row.textContent.toLowerCase();
+
+                        row.style.display =
+                            content.includes(keyword) ? '' : 'none';
+                    });
+            });
+    </script>
+
+    {{-- FOOTER TABEL YANG MENAMPILKAN TOTAL KARYAWAN --}}
+    <div class="d-flex justify-content-between
+        align-items-center mt-3 flex-wrap gap-2">
+
+        <span class="text-secondary">
+            Total Karyawan:
+            <strong>{{ $karyawans->count() }}</strong>
+        </span>
+
+    </div>
+
+
+    Database Setup & Relasi
+    Pesan Commit: feat: pembuatan migration, model dengan relasi, seeder, dan factory untuk
+    [Nama Model 1] dan [Nama Model 2]
+    2. Fitur Read Model 1
+    Pesan Commit: feat: implementasi fitur read untuk [Nama Model 1]
+    3. Fitur Create Model 1
+    Pesan Commit: feat: implementasi form tambah data [Nama Model 1]
+    4. Fitur Edit Model 1
+    Pesan Commit: feat: implementasi form ubah data [Nama Model 1]
+    5. Fitur Delete Model 1
+    Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 1]
+    6. Fitur Show Model 1
+    Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 1]
+    7. Fitur Read Model 2
+    Pesan Commit: feat: implementasi fitur read untuk [Nama Model 2] dengan menampilkan
+    data relasi dari [Nama Model 1]
+    8. Fitur Create Model 2
+    Pesan Commit: feat: implementasi form tambah data [Nama Model 2] yang terintegrasi
+    dengan pilihan [Nama Model 1]
+    9. Fitur Edit Model 2
+    Pesan Commit: feat: implementasi form ubah data [Nama Model 2] yang terintegrasi dengan pilihan [Nama Model 1]
+    10. Fitur Delete Model 2
+    Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 2]
+    11. Fitur Show Model 2
+    Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 2]
+    12. Pesan Commit: feat: implementasi DataTables pada seluruh halaman index ketiga table
+    Implementasi DataTables
+
+    DataTables biasanya menyediakan:
+    Search atau pencarian data.
+    Pagination.
+    Pengaturan jumlah data yang ditampilkan.
+    Sorting atau pengurutan kolom.
+    Navigasi halaman tabel.
+
+
+
+
+
+
+    lanjut
+
+    bagian produk Create
+    'id_produk'
+    idnya konsenya adalah P [yang nomor yang diisi]
+
+    'nama_produk'
+    random jadi bebas
+
+    'kategori'
+    bakal jadi 4 bagian meliputi makanan, Minuman, perawatan tubuh, dan Bahan Pokok
+
+    'harga'
+    konsepnya akan bakal ubah ke rp di depan tapi bakal jadi angka acak atau kelipatan 500 rp
+
+
+
+    jam 10 ; 35
+    yang sudah itu bagian produk controller
+
+
+
+    <!-- hari ke 2 6:13 -->
