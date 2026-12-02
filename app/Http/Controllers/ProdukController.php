@@ -12,7 +12,14 @@ class ProdukController extends Controller
      */
     public function index()
     {
-        //
+        return view('produk.index', [
+            'title' => 'produk',
+            // 'produks' =>produk::all(),
+            // untuk manampilkan data yang baru diatas
+            'produks' =>Produk::latest()->paginate(15),
+
+            
+            ]);
     }
 
     /**

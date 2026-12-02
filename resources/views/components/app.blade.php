@@ -76,7 +76,12 @@
 
                     <a class="nav-link {{ request()->routeIs('produk.*') ? 'active' : '' }}"
                         href="{{ route('produk.index') }}">
-                        Produksi
+                        Produk
+                    </a>
+
+                    <a class="nav-link {{ request()->routeIs('produksi.*') ? 'active' : '' }}"
+                        href="{{ route('produksi.index') }}">
+                        Produk
                     </a>
 
                 </div>

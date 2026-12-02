@@ -24,3 +24,4 @@ Route::delete('/karyawan/{karyawan}', [KaryawanController::class, 'destroy'])->n
 
 //tempat routing departemen index
 Route::resource('produk', ProdukController::class);
+Route::resource('produksi', ProdukController::class);
