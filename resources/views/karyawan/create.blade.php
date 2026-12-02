@@ -23,7 +23,6 @@
             @error('name')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
-
         </div>
 
         {{-- untuk menampilkan label Nik pada form create --}}
@@ -57,7 +56,6 @@
         {{-- untuk menampilkan label Jabatan pada form create --}}
         <div class="form-floating mb-3">
             <select class="form-select @error('jabatan') is-invalid @enderror" id="jabatan" name="jabatan">
-
                 <option value="" disabled @selected(old('jabatan') === null)>Pilih Jenis Jabatan</option>
                 <option value="Manejer Produksi" @selected(old('jabatan') === 'Manejer Produksi')>Manejer Produksi</option>
                 <option value="Kepala Pabrik" @selected(old('jabatan') === 'Kepala Pabrik')>Kepala Pabrik</option>

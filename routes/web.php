@@ -1,22 +1,26 @@
 <?php
 
 use App\Http\Controllers\KaryawanController;
+use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 
 //   agar langsung masuk ke index
 Route::get('/', [KaryawanController::class, 'index']);
 
 
-//  tempat routing fungsi index
+//  tempat routing fungsi karyawan index
 Route::get('/karyawan', [KaryawanController::class, 'index'])->name('karyawan.index');;
 
-//  tempat routing fungsi create
+//  tempat routing fungsi karyawan create
 Route::get('/karyawan/create', [KaryawanController::class, 'create'])->name('karyawan.create');
 Route::post('/karyawan/store', [KaryawanController::class, 'store'])->name('karyawan.store');
 
-//  tempat routing edit dan update
+//  tempat routing karyawan edit dan update
 Route::get('/karyawan/{karyawan}/edit', [KaryawanController::class, 'edit'])->name('karyawan.edit');
 Route::put('/karyawan/{karyawan}', [KaryawanController::class, 'update'])->name('karyawan.update');
 
-// tempat routing hapus 
+// tempat routing karyawan hapus 
 Route::delete('/karyawan/{karyawan}', [KaryawanController::class, 'destroy'])->name('karyawan.destroy');
+
+//tempat routing departemen index
+Route::resource('produk', ProdukController::class);
