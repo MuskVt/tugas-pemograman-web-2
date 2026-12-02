@@ -144,7 +144,7 @@ class KaryawanController extends Controller
      */
     public function destroy(Karyawan $karyawan)
     {
-        $karyawan->delete($karyawan);
+        $karyawan->delete();
 
         // saat berhasil akan diubah dan dibawa kembali ke index
         return to_route('karyawan.index')->withSuccess('Data Pekerja Telah Dihapus');

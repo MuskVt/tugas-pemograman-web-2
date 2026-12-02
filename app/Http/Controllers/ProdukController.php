@@ -133,7 +133,7 @@ class ProdukController extends Controller
     $produk->update($validated);
 
     // saat berhasil akan diubah dan dibawa kembali ke index
-    return to_route('produk.index')->withSuccess('Data Pekerja Berhasil Diubah');
+    return to_route('produk.index')->withSuccess('Data Produk Berhasil Diubah');
 
     }
 
@@ -142,6 +142,9 @@ class ProdukController extends Controller
      */
     public function destroy(Produk $produk)
     {
-        //
+        $produk->delete();
+
+        // saat berhasil akan diubah dan dibawa kembali ke index
+        return to_route('produk.index')->withSuccess('Data Produk Telah Dihapus');
     }
 }

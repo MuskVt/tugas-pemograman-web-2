@@ -558,8 +558,8 @@ php artisan make:view produk.create
     3. Fitur Create Model 1 -->
     <!-- Pesan Commit: feat: implementasi form tambah data [Nama Model 1] -->
     4. Fitur Edit Model 1
-    Pesan Commit: feat: implementasi form ubah data [Nama Model 1]
-    5. Fitur Delete Model 1
+    <!-- Pesan Commit: feat: implementasi form ubah data [Nama Model 1]
+    5. Fitur Delete Model 1 -->
     Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 1]
     6. Fitur Show Model 1
     Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 1]
