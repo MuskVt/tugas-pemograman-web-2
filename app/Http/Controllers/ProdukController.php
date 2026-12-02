@@ -86,7 +86,10 @@ class ProdukController extends Controller
      */
     public function edit(Produk $produk)
     {
-        //
+        return view('produk.edit', [
+            'title' => 'Edit Produk',
+            'produk' =>$produk,
+            ]);
     }
 
     /**
@@ -94,7 +97,44 @@ class ProdukController extends Controller
      */
     public function update(Request $request, Produk $produk)
     {
-        //
+
+        // tempat untuk memvalidasi data dari tombol create tadi
+        // dd($request->all());
+        $validated = $request->validate([
+            'nama_produk' => 'required|max:25',
+            'id_produk' => 'required|regex:/^P[0-9]{3}$/',
+            'kategori' => ['required', 'in:Makanan,Minuman,Perawatan Tubuh,Bahan Pokok,'],
+            'harga' => 'required|numeric|min:1',
+        ],  [
+
+            // pesan pesan pada tabel jika tidak memenuhi persyararan/validasi
+
+            // pesan Nama Produk
+            'nama_produk.required' => 'Nama Produk tidak boleh kosong',
+            'nama_produk.max' => 'Nama Produk tidak boleh lebih dari :max karakter',
+            
+            // pesan ID Produk
+            'id_produk.required' => 'ID Produk tidak boleh kosong',
+            'id_produk.regex' => 'ID Produk wajib diawali huruf P dan diikuti 3 angka',
+            
+            // pesan Kategori
+            'kategori.required' => ' harus diisi',
+            'kategori.in'  => 'Pilihan Invalid',
+
+            // pesan Harga Produk
+            'harga.required' => 'Harga Produk tidak boleh kosong',
+            'harga.digits' => 'Harga Produk wajib :digits digit',
+            'harga.numeric' => 'Harga Produk wajib angka',
+
+
+            ]   
+    );
+            
+    $produk->update($validated);
+
+    // saat berhasil akan diubah dan dibawa kembali ke index
+    return to_route('produk.index')->withSuccess('Data Pekerja Berhasil Diubah');
+
     }
 
     /**
