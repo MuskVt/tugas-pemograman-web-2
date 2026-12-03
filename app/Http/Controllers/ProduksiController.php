@@ -109,7 +109,7 @@ class ProduksiController extends Controller
         $title = 'Edit Data Produksi';
         $produks = Produk::all();
 
-        return view('produksi.edit', compact('title', 'produksi', 'produks'));
+        return view('produksi.edit', compact('title', 'produksi', 'produks')); //compact() adalah fungsi bawaan PHP yang digunakan untuk menggabungkan beberapa variabel menjadi satu array berdasarkan nama variabelnya.
     }
 
     /**
@@ -125,6 +125,9 @@ class ProduksiController extends Controller
      */
     public function destroy(Produksi $produksi)
     {
-        //
+    $produksi->delete(); // ya delete ?
+
+    return to_route('produksi.index')
+        ->withSuccess('Data Produksi Berhasil Dihapus');
     }
 }

@@ -568,14 +568,15 @@ php artisan make:view produk.create
     <!-- Pesan Commit: feat: implementasi fitur read untuk [Nama Model 2] dengan menampilkan
     data relasi dari [Nama Model 1] -->
     8. Fitur Create Model 2
-    Pesan Commit: feat: implementasi form tambah data [Nama Model 2] yang terintegrasi
-    dengan pilihan [Nama Model 1]
-    9. Fitur Edit Model 2
-    Pesan Commit: feat: implementasi form ubah data [Nama Model 2] yang terintegrasi dengan pilihan [Nama Model 1]
+    <!-- Pesan Commit: feat: implementasi form tambah data [Nama Model 2] yang terintegrasi dengan pilihan [Nama Model 1]
+    9. Fitur Edit Model 2 -->
+    <!-- Pesan Commit: feat: implementasi form ubah data [Nama Model 2] yang terintegrasi dengan pilihan [Nama Model 1] -->
     10. Fitur Delete Model 2
     Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 2]
+
     11. Fitur Show Model 2
     Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 2]
+
     12. Pesan Commit: feat: implementasi DataTables pada seluruh halaman index ketiga table
     Implementasi DataTables
 
@@ -656,3 +657,7 @@ php artisan make:view produk.create
 
     masuk ke edit
     update dan indexnya
+    sudah
+    4:32
+
+    masuk ke delet dan show
