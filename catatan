@@ -247,7 +247,7 @@ php artisan make:view produk.create
 
 
     <!-- read model2 --push -->
-    tambah data ? // create model2 --push
+    <!-- tambah data ? // create model2 --push -->
     ubah data / edit --push
     hapus data / delete model2 --push
     show/detail model2 --push
@@ -651,3 +651,8 @@ php artisan make:view produk.create
     Delete
 
     oke masuk ke create dulu
+    sudah
+    4:08
+
+    masuk ke edit
+    update dan indexnya

@@ -105,7 +105,11 @@ class ProduksiController extends Controller
      */
     public function edit(Produksi $produksi)
     {
-        //
+        // routing edit
+        $title = 'Edit Data Produksi';
+        $produks = Produk::all();
+
+        return view('produksi.edit', compact('title', 'produksi', 'produks'));
     }
 
     /**
