@@ -227,11 +227,11 @@ php artisan make:view produk.create
     </body>
 
     </html>
-    <!-- 
-            untuk push ke git
-            git add .
-            git commit -m 'feat : '
-            git push -u origin main -->
+
+    untuk push ke git
+    git add .
+    git commit -m 'feat : '
+    git push -u origin main
 
 
     next bikin ; rab, 2 des 6:18
@@ -248,13 +248,13 @@ php artisan make:view produk.create
 
     <!-- read model2 --push -->
     <!-- tambah data ? // create model2 --push -->
-    ubah data / edit --push
+    <!-- ubah data / edit --push
     hapus data / delete model2 --push
-    show/detail model2 --push
+    show/detail model2 --push -->
 
-    implementasi data tables pada ketiga index --push
+    <!-- implementasi data tables pada ketiga index --push -->
 
-    {{-- karyawan index --}}
+    <!-- {{-- karyawan index --}}
     <x-app>
         {{-- form Index --}}
 
@@ -295,9 +295,9 @@ php artisan make:view produk.create
                 @endforeach
             </ul>
 
-    </x-app>
+    </x-app> -->
 
-    {{-- karyawan create --}}
+    <!-- {{-- karyawan create --}}
     <x-app>
 
         {{-- form Create --}}
@@ -396,9 +396,9 @@ php artisan make:view produk.create
                 <button type="submit" class="btn btn-primary">Submit</button>
             </form>
 
-    </x-app>
+    </x-app> -->
 
-    {{-- Karyawan Edit --}}
+    <!-- {{-- Karyawan Edit --}}
     <div>
         <x-app>
 
@@ -500,7 +500,7 @@ php artisan make:view produk.create
 
         </x-app>
 
-    </div>
+    </div> -->
 
 
     {{-- Tombol Pencarian --}}
@@ -575,10 +575,10 @@ php artisan make:view produk.create
     Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 2] -->
 
     11. Fitur Show Model 2
-    Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 2]
+    <!-- Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 2] -->
 
-    12. Pesan Commit: feat: implementasi DataTables pada seluruh halaman index ketiga table
-    Implementasi DataTables
+    <!-- 12. Pesan Commit: feat: implementasi DataTables pada seluruh halaman index ketiga table
+    Implementasi DataTables -->
 
     DataTables biasanya menyediakan:
     Search atau pencarian data.
@@ -663,3 +663,6 @@ php artisan make:view produk.create
     masuk ke delet dan show
     dan sudah
     6:41
+
+    selesai semuanya
+    9:30

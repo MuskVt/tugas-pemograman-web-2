@@ -10,14 +10,40 @@ class ProdukController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $search = $request->search;
+        $kategori = $request->kategori;
+
+        $produks = Produk::query()
+            // Pencarian berdasarkan nama atau ID produk
+            ->when($search, function ($query, $search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('nama_produk', 'like', "%{$search}%")
+                            ->orWhere('id_produk', 'like', "%{$search}%");
+                });
+            })
+
+            // Filter berdasarkan kategori
+            ->when($kategori, function ($query, $kategori) {
+                $query->where('kategori', $kategori);
+            })
+
+            // Urutkan dan pagination
+            ->orderBy('id_produk', 'asc')
+            ->paginate(15)
+            ->withQueryString();
+
         return view('produk.index', [
-            'title' => 'produk',
-            // 'produks' =>produk::all(),
-            // untuk manampilkan data yang baru diatas
-            'produks' => Produk::orderBy('id_produk', 'asc')->get() // agar berurutan menurut id produk
-            ]);
+            'title' => 'Produk',
+            'produks' => $produks,
+
+            // Mengambil daftar kategori untuk dropdown
+            'kategoris' => Produk::select('kategori')
+                ->distinct()
+                ->orderBy('kategori', 'asc')
+                ->pluck('kategori'),
+        ]);
     }
 
     /**

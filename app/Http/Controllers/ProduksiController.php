@@ -6,19 +6,41 @@ use App\Models\Produk;
 use App\Models\Produksi;
 use Illuminate\Http\Request;
 
+
+
 class ProduksiController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $search = $request->search;
+        $id_produk = $request->id_produk;
+        $produksis = Produksi::with('produk')
+
+            // Pencarian berdasarkan ID Produksi
+            ->when($search, function ($query, $search) {
+                $query->where('id_produksi', 'like', "%{$search}%");
+            })
+
+            // Filter berdasarkan ID Produk
+                    ->when($id_produk, function ($query, $id_produk) {
+                        $query->where('id_produk', $id_produk);
+                    })
+
+            // Urutkan dan pagination
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+
         return view('produksi.index', [
             'title' => 'Data Produksi',
+            'produksis' => $produksis,
 
-            // Menampilkan seluruh data produksi terbaru
-            'produksis' => Produksi::with('produk')->latest()->get(),
-    ]);
+            // Mengambil daftar ID Produk untuk dropdown
+            'produks' => Produk::orderBy('id_produk', 'asc')->get(),
+        ]);
     }
 
     /**

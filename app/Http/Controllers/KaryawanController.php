@@ -10,17 +10,41 @@ class KaryawanController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $search = $request->search;
+        $jabatan = $request->jabatan;
+        $karyawans = Karyawan::query()
+
+            // Pencarian berdasarkan nama atau NIK
+            ->when($search, function ($query, $search) {
+                $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('nik', 'like', "%{$search}%");
+                });
+            })
+
+            // Filter berdasarkan jabatan
+            ->when($jabatan, function ($query, $jabatan) {
+                $query->where('jabatan', $jabatan);
+            })
+
+            // Urutkan dan pagination
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+
         return view('karyawan.index', [
             'title' => 'Karyawan',
-            // 'karyawans' =>Karyawan::all(),
-            // untuk manampilkan data yang baru diatas
-            'karyawans' =>Karyawan::latest()->get()
+            'karyawans' => $karyawans,
 
-            
-            ]);
-    }
+            // Mengambil daftar jabatan untuk dropdown
+            'jabatans' => Karyawan::select('jabatan')
+                ->distinct()
+                ->orderBy('jabatan', 'asc')
+                ->pluck('jabatan'),
+        ]);
+    } 
 
     /**
      * Show the form for creating a new resource.
