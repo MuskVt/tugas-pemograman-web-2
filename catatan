@@ -243,10 +243,10 @@ php artisan make:view produk.create
     <!-- create model1 --push
     edit model1 --push -->
     <!-- Delete model1 --push -->
-    show/detail model1 --push
+    <!-- show/detail model1 --push -->
 
 
-    read model2 --push
+    <!-- read model2 --push -->
     tambah data ? // create model2 --push
     ubah data / edit --push
     hapus data / delete model2 --push
@@ -565,8 +565,8 @@ php artisan make:view produk.create
     6. Fitur Show Model 1 -->
     <!-- Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 1]
     7. Fitur Read Model 2 -->
-    Pesan Commit: feat: implementasi fitur read untuk [Nama Model 2] dengan menampilkan
-    data relasi dari [Nama Model 1]
+    <!-- Pesan Commit: feat: implementasi fitur read untuk [Nama Model 2] dengan menampilkan
+    data relasi dari [Nama Model 1] -->
     8. Fitur Create Model 2
     Pesan Commit: feat: implementasi form tambah data [Nama Model 2] yang terintegrasi
     dengan pilihan [Nama Model 1]
@@ -625,7 +625,7 @@ php artisan make:view produk.create
 
     masuk ke model ke 2
     <!-- factory migration seeder untuk model 2 --> 2:11
-    Read
+    <!-- Read -->
     Create
     edit
     delete
@@ -638,3 +638,16 @@ php artisan make:view produk.create
     5 status Status // produksi
     6 Catatan produksi // Catatan produksi
     7 id_produk // Foreign Key dari Produk
+
+    bagian show akan ada hubungan dengan produksi
+    sudah
+    3:15
+
+    selamat datang dineraka
+    c r e d
+    Create
+    Read
+    Edit
+    Delete
+
+    oke masuk ke create dulu

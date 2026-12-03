@@ -120,6 +120,40 @@
 
                 </div>
 
+
+                {{-- RIWAYAT PRODUKSI --}}
+                <div class="mt-5">
+
+                    <h5 class="fw-bold mb-3">Riwayat Produksi</h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>No</th>
+                                    <th>ID Produksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @forelse ($produk->produksis as $produksi)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $produksi->id_produksi }}</td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="2" class="text-center">
+                                            Belum ada data produksi.
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
                 <hr class="my-4">
 
                 {{-- TOMBOL Kembali dan Edit --}}

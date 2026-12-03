@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Produk;
 use App\Models\Produksi;
 use Illuminate\Http\Request;
 
@@ -25,7 +26,12 @@ class ProduksiController extends Controller
      */
     public function create()
     {
-        //
+        $title = 'Tambah Data Produksi';
+        $produks = Produk::all();
+
+        return view('produksi.create', compact('title', 'produks'));
+        //return view('produksi.create', ['title' => 'Create production report']);
+        
     }
 
     /**
@@ -33,7 +39,57 @@ class ProduksiController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+    // Validasi data produksi
+    $validated = $request->validate([
+            'id_produksi' => 'required|regex:/^#[0-9]{5}$/',
+
+            'tanggal_produksi' => 'required|date',
+            'jumlah_produksi' => 'required|integer|min:1',
+            'shift' => 'required|in:Pagi,Siang,Malam',
+            'status' => 'required|in:Direncanakan,Sedang Berlangsung,Selesai',
+            'catatan_produksi' => 'required|in:Produksi berjalan normal,Terdapat keterlambatan produksi,Mesin sedang dalam perawatan (maintenance)',
+            'id_produk' => 'required|exists:produks,id_produk',
+        ], [
+
+            // Pesan ID Produksi
+            'id_produksi.required' => 'ID Produksi tidak boleh kosong',
+            'id_produksi.max' => 'ID Produksi maksimal 6 karakter',
+            'id_produksi.unique' => 'ID Produksi sudah digunakan',
+
+            // Pesan Tanggal Produksi
+            'tanggal_produksi.required' => 'Tanggal Produksi tidak boleh kosong',
+            'tanggal_produksi.date' => 'Format tanggal tidak valid',
+
+            // Pesan Jumlah Produksi
+            'jumlah_produksi.required' => 'Jumlah Produksi tidak boleh kosong',
+            'jumlah_produksi.integer' => 'Jumlah Produksi wajib berupa angka bulat',
+            'jumlah_produksi.min' => 'Jumlah Produksi minimal 1',
+
+            // Pesan Shift
+            'shift.required' => 'Shift Produksi harus dipilih',
+            'shift.in' => 'Pilihan Shift tidak valid',
+
+            // Pesan Status
+            'status.required' => 'Status Produksi harus dipilih',
+            'status.in' => 'Pilihan Status tidak valid',
+
+            // Pesan Catatan
+            'catatan_produksi.required' => 'Status Produksi harus dipilih',
+            'catatan_produksi.in' => 'Pilihan Status tidak valid',
+
+            // Pesan ID Produk
+            'id_produk.required' => 'Produk harus dipilih',
+            'id_produk.exists' => 'Produk yang dipilih tidak ditemukan',
+
+        ]);
+
+        // Menyimpan data produksi
+        Produksi::create($validated);
+
+        // Kembali ke halaman index
+        return to_route('produksi.index')
+            ->withSuccess('Data Produksi Berhasil Ditambahkan');
     }
 
     /**

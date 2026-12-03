@@ -98,7 +98,7 @@
     <footer class="text-center py-3 mt-4 text-white" style="background-color: #142b4f;">
 
         <small>
-            © 2026 Unitama | Sistem Informasi Manajemen Industri
+            © 2026 Unitama | Tehnik Informatika
         </small>
 
     </footer>

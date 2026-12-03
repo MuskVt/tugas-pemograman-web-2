@@ -62,9 +62,7 @@ class ProdukController extends Controller
             'harga.digits' => 'Harga Produk wajib :digits digit',
             'harga.numeric' => 'Harga Produk wajib angka',
 
-
-            ]   
-            );
+            ]);
             
             // saat berhasil akan diubah dan dibawa kembali ke index
             Produk::create($validated);
@@ -78,10 +76,12 @@ class ProdukController extends Controller
      */
     public function show(Produk $produk)
     {
+    $produk->load('produksis'); // agar produksi bisa di baca produk
+
         return view('produk.show', [
-                'title' => 'Produk ' . $produk->nama_produk,
-                'produk' => $produk,
-            ]);
+            'title' => 'Produk ' . $produk->nama_produk,
+            'produk' => $produk,
+        ]);
     }
 
     /**
