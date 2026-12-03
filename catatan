@@ -571,8 +571,8 @@ php artisan make:view produk.create
     <!-- Pesan Commit: feat: implementasi form tambah data [Nama Model 2] yang terintegrasi dengan pilihan [Nama Model 1]
     9. Fitur Edit Model 2 -->
     <!-- Pesan Commit: feat: implementasi form ubah data [Nama Model 2] yang terintegrasi dengan pilihan [Nama Model 1] -->
-    10. Fitur Delete Model 2
-    Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 2]
+    <!-- 10. Fitur Delete Model 2
+    Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 2] -->
 
     11. Fitur Show Model 2
     Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 2]
@@ -661,3 +661,5 @@ php artisan make:view produk.create
     4:32
 
     masuk ke delet dan show
+    dan sudah
+    6:41

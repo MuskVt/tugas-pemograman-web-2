@@ -21,8 +21,7 @@ class ProduksiFactory extends Factory
         return [
             'id_produksi' => '#' . fake()->unique()->numerify('######'),
 
-            'tanggal_produksi' => $this->faker->dateTimeBetween('-3 years', 'now')->format('Y-m-d'),
-            
+            'tanggal_produksi' => $this->faker->dateTimeBetween('-7 days', 'now')->format('Y-m-d'),            
             'jumlah_produksi' => fake()->numberBetween(10, 100),
             'shift' => fake()->randomElement([
                 'Pagi',

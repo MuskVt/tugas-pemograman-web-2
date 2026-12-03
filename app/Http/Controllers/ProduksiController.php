@@ -97,9 +97,13 @@ class ProduksiController extends Controller
      */
     public function show(Produksi $produksi)
     {
-        //
-    }
+        $produksi->load('produk');
 
+        return view('produksi.show', [
+            'title' => 'Produksi ' . $produksi->produk->nama_produk, // agar bisa di baca
+            'produksi' => $produksi,
+        ]);
+    }
     /**
      * Show the form for editing the specified resource.
      */

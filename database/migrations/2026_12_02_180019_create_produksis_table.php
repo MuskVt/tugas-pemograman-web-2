@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('status');
             $table->text('catatan_produksi')->nullable();
             $table->string('id_produk');
-            $table->foreign('id_produk')
+            $table->foreign('id_produk')  // disini pembuatan id produk jadi fk agar jika ada data produk terhapus maka data produksi 
                     ->references('id_produk')
                     ->on('produks')
                     ->cascadeOnDelete();

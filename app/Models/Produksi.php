@@ -26,7 +26,7 @@ class Produksi extends Model
         return $this->belongsTo(
             Produk::class,
             'id_produk',
-            'id_produk'
+            'id_produk', // kensps 2 ? karna atas adalah tabel yang di tuju sementara disamping tabel yang di ambil
         );
     }
 }

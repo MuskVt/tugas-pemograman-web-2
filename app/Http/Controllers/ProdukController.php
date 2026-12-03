@@ -79,7 +79,7 @@ class ProdukController extends Controller
     $produk->load('produksis'); // agar produksi bisa di baca produk
 
         return view('produk.show', [
-            'title' => 'Produk ' . $produk->nama_produk,
+            'title' => 'Produk ' . $produk->nama_produk, // Mengambil nama produk dari objek $produk sementara titik penghubunfnya
             'produk' => $produk,
         ]);
     }
