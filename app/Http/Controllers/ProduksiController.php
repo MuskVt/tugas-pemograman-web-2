@@ -12,7 +12,12 @@ class ProduksiController extends Controller
      */
     public function index()
     {
-        //
+        return view('produksi.index', [
+            'title' => 'Data Produksi',
+
+            // Menampilkan seluruh data produksi terbaru
+            'produksis' => Produksi::with('produk')->latest()->get(),
+    ]);
     }
 
     /**

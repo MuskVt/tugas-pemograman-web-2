@@ -9,6 +9,7 @@ tabel model ; produksi foregin many
 - tgl_produksi
 - jumlah_produksi
 - Shif
+-
 pagi
 siang
 malam
@@ -562,8 +563,8 @@ php artisan make:view produk.create
     5. Fitur Delete Model 1 -->
     <!-- Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 1]
     6. Fitur Show Model 1 -->
-    Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 1]
-    7. Fitur Read Model 2
+    <!-- Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 1]
+    7. Fitur Read Model 2 -->
     Pesan Commit: feat: implementasi fitur read untuk [Nama Model 2] dengan menampilkan
     data relasi dari [Nama Model 1]
     8. Fitur Create Model 2
@@ -607,7 +608,7 @@ php artisan make:view produk.create
 
 
 
-    jam 10 ; 35
+    jam 10 ; 35 am
     yang sudah itu bagian produk controller
 
 
@@ -620,3 +621,20 @@ php artisan make:view produk.create
     7:38
     show selesai
     8:37
+
+
+    masuk ke model ke 2
+    <!-- factory migration seeder untuk model 2 --> 2:11
+    Read
+    Create
+    edit
+    delete
+
+    No.
+    1 id_produksi // Primary Key
+    2 tanggal_produksi // Tanggal produksi
+    3 jumlah_produksi // Jumlah produk yang dibuat
+    4 shift // Shift produksi
+    5 status Status // produksi
+    6 Catatan produksi // Catatan produksi
+    7 id_produk // Foreign Key dari Produk

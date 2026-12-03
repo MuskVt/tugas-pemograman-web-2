@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -13,6 +14,19 @@ return new class extends Migration
     {
         Schema::create('produksis', function (Blueprint $table) {
             $table->id();
+
+            $table->string('id_produksi', 6)->unique();
+            $table->date('tanggal_produksi');
+            $table->integer('jumlah_produksi');
+            $table->string('shift');
+            $table->string('status');
+            $table->text('catatan_produksi')->nullable();
+            $table->string('id_produk');
+            $table->foreign('id_produk')
+                    ->references('id_produk')
+                    ->on('produks')
+                    ->cascadeOnDelete();
+
             $table->timestamps();
         });
     }

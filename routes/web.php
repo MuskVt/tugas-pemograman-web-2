@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\ProduksiController;
 use Illuminate\Support\Facades\Route;
 
 //   agar langsung masuk ke index
@@ -22,6 +23,8 @@ Route::put('/karyawan/{karyawan}', [KaryawanController::class, 'update'])->name(
 // tempat routing karyawan hapus 
 Route::delete('/karyawan/{karyawan}', [KaryawanController::class, 'destroy'])->name('karyawan.destroy');
 
-//tempat routing departemen index
+//tempat routing Produk index
 Route::resource('produk', ProdukController::class);
-Route::resource('produksi', ProdukController::class);
+
+//tempat routing Produksi index
+Route::resource('produksi', ProduksiController::class);

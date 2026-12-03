@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Produk;
 use App\Models\Produksi;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,28 @@ class ProduksiFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'id_produksi' => '#' . fake()->unique()->numerify('######'),
+
+            'tanggal_produksi' => $this->faker->dateTimeBetween('-3 years', 'now')->format('Y-m-d'),
+            
+            'jumlah_produksi' => fake()->numberBetween(10, 100),
+            'shift' => fake()->randomElement([
+                'Pagi',
+                'Siang',
+                'Malam',
+                ]),
+            'status' => fake()->randomElement([
+                'Selesai',
+                'Dalam Proses',
+                'Tertunda',
+                ]),
+            'catatan_produksi' => fake()->randomElement([
+                'Produksi berjalan normal',
+                'Terdapat keterlambatan produksi',
+                'Mesin sedang dalam perawatan (maintenance)',
+                ]),
+            'id_produk' => Produk::inRandomOrder()->value('id_produk'),
+            
         ];
     }
 }

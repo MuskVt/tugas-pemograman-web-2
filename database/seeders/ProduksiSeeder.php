@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Produksi;
 use Illuminate\Database\Seeder;
 
 class ProduksiSeeder extends Seeder
@@ -12,6 +12,7 @@ class ProduksiSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Produksi::factory(20)->create();
+        
     }
 }
