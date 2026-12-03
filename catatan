@@ -226,11 +226,11 @@ php artisan make:view produk.create
     </body>
 
     </html>
-
-    untuk push ke git
-    git add .
-    git commit -m 'feat : '
-    git push -u origin main
+    <!-- 
+            untuk push ke git
+            git add .
+            git commit -m 'feat : '
+            git push -u origin main -->
 
 
     next bikin ; rab, 2 des 6:18
@@ -239,9 +239,9 @@ php artisan make:view produk.create
     <!-- ubah tampilan create dan edit -->
 
     <!-- read model1 --push -->
-    create model1 --push
-    edit model1 --push
-    Delete model1 --push
+    <!-- create model1 --push
+    edit model1 --push -->
+    <!-- Delete model1 --push -->
     show/detail model1 --push
 
 
@@ -560,8 +560,8 @@ php artisan make:view produk.create
     4. Fitur Edit Model 1
     <!-- Pesan Commit: feat: implementasi form ubah data [Nama Model 1]
     5. Fitur Delete Model 1 -->
-    Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 1]
-    6. Fitur Show Model 1
+    <!-- Pesan Commit: feat: implementasi fungsi hapus data [Nama Model 1]
+    6. Fitur Show Model 1 -->
     Pesan Commit: feat: implementasi halaman show (detail) untuk [Nama Model 1]
     7. Fitur Read Model 2
     Pesan Commit: feat: implementasi fitur read untuk [Nama Model 2] dengan menampilkan
@@ -616,3 +616,7 @@ php artisan make:view produk.create
     masuk bagian edit
     sudah
     7:30
+    detete sudah
+    7:38
+    show selesai
+    8:37

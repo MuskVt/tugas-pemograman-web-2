@@ -1,0 +1,140 @@
+<x-app>
+    <x-slot:title>{{ $title }}</x-slot>
+
+    <style>
+        body {
+            background-color: #f1f5f9;
+        }
+
+        .employee-header {
+            background: linear-gradient(120deg, #142b4f, #24548b);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .employee-card {
+            background: white;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .detail-label {
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            color: #19365f;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .btn-back {
+            background-color: #64748b;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background-color: #475569;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #1769d2;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #1255ad;
+            color: white;
+        }
+    </style>
+
+    <div class="container py-3">
+
+        {{-- HEADER --}}
+        <div class="employee-header">
+            <h2 class="fw-bold mb-2">Detail Produk</h2>
+            <p class="mb-0">
+                Informasi lengkap mengenai produk yang dipilih.
+            </p>
+        </div>
+
+        {{-- DETAIL CARD --}}
+        <div class="card employee-card">
+            <div class="card-body p-4">
+
+                <div class="row g-4">
+
+                    {{-- ID PRODUK --}}
+                    <div class="col-md-6">
+                        <div class="detail-label">ID Produk</div>
+                        <div class="detail-value">
+                            {{ $produk->id_produk }}
+                        </div>
+                    </div>
+
+                    {{-- NAMA PRODUK --}}
+                    <div class="col-md-6">
+                        <div class="detail-label">Nama Produk</div>
+                        <div class="detail-value">
+                            {{ $produk->nama_produk }}
+                        </div>
+                    </div>
+
+                    {{-- KATEGORI --}}
+                    <div class="col-md-6">
+                        <div class="detail-label">Kategori</div>
+                        <div class="detail-value">
+                            {{ $produk->kategori }}
+                        </div>
+                    </div>
+
+                    {{-- HARGA --}}
+                    <div class="col-md-6">
+                        <div class="detail-label">Harga Produk</div>
+                        <div class="detail-value">
+                            Rp {{ number_format($produk->harga, 0, ',', '.') }}
+                        </div>
+                    </div>
+
+                    {{-- TANGGAL DIBUAT --}}
+                    <div class="col-md-6">
+                        <div class="detail-label">Tanggal Ditambahkan</div>
+                        <div class="detail-value">
+                            {{ $produk->created_at->format('d-m-Y H:i') }}
+                        </div>
+                    </div>
+
+                    {{-- TERAKHIR DIPERBARUI --}}
+                    <div class="col-md-6">
+                        <div class="detail-label">Terakhir Diperbarui</div>
+                        <div class="detail-value">
+                            {{ $produk->updated_at->format('d-m-Y H:i') }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                {{-- TOMBOL Kembali dan Edit --}}
+                <div class="d-flex justify-content-between">
+                    <a href="{{ route('produk.index') }}" class="btn btn-back">
+                        Kembali
+                    </a>
+
+                    <a href="{{ route('produk.edit', $produk) }}" class="btn btn-edit">
+                        Edit Produk
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</x-app>

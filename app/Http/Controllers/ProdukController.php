@@ -78,7 +78,10 @@ class ProdukController extends Controller
      */
     public function show(Produk $produk)
     {
-        //
+        return view('produk.show', [
+                'title' => 'Produk ' . $produk->nama_produk,
+                'produk' => $produk,
+            ]);
     }
 
     /**

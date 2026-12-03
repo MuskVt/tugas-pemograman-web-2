@@ -78,6 +78,8 @@
                         Daftar Produk
                     </h5>
 
+
+
                     {{--   TOMBOL CREATE --}}
                     <a href="{{ route('produk.create') }}" class="btn btn-add px-4">
                         + Tambah Produk
@@ -115,10 +117,18 @@
                                     <td>{{ $produk->kategori }}</td>
                                     <td>{{ $produk->harga }}</td>
                                     <td class="text-center">
+
+                                        {{-- TOMBOL DETAIL --}}
+                                        <a href="{{ route('produk.show', $produk) }}" class="btn btn-info btn-sm">
+                                            Detail
+                                        </a>
+
+                                        {{-- Tombol Edit --}}
                                         <a href="{{ route('produk.edit', $produk) }}" class="btn btn-warning btn-sm">
                                             Edit
                                         </a>
 
+                                        {{-- Tombol Delete --}}
                                         <form action="{{ route('produk.destroy', $produk) }}" method="POST"
                                             class="d-inline">
 
