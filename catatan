@@ -666,3 +666,15 @@ php artisan make:view produk.create
 
     selesai semuanya
     9:30
+
+    =============================================================================================================
+    perbaikan list
+    semua id ubah jadi kode
+    nama di table hilang
+    fitur fitur data tables
+
+    data tabel selesai
+    searchnya dihapus ditambah
+    semua kata id diubah jadi kode
+
+    udah nanti push jam 8

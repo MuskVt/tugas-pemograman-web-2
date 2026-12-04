@@ -12,21 +12,21 @@ class Produksi extends Model
     use HasFactory;
 
     protected $fillable = [
-        'id_produksi',
+        'kode_produksi',
         'tanggal_produksi',
         'jumlah_produksi',
         'shift',
         'status',
         'catatan_produksi',
-        'id_produk',
+        'kode_produk',
     ];
 
     public function produk(): BelongsTo
     {
         return $this->belongsTo(
             Produk::class,
-            'id_produk',
-            'id_produk', // kensps 2 ? karna atas adalah tabel yang di tuju sementara disamping tabel yang di ambil
+            'kode_produk',
+            'kode_produk', // kensps 2 ? karna atas adalah tabel yang di tuju sementara disamping tabel yang di ambil
         );
     }
 }

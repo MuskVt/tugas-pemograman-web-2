@@ -70,11 +70,11 @@
 
                 <div class="row g-4">
 
-                    {{-- ID PRODUK --}}
+                    {{-- KODE PRODUK --}}
                     <div class="col-md-6">
-                        <div class="detail-label">ID Produk</div>
+                        <div class="detail-label">Kode Produk</div>
                         <div class="detail-value">
-                            {{ $produk->id_produk }}
+                            {{ $produk->kode_produk }}
                         </div>
                     </div>
 
@@ -131,7 +131,7 @@
                             <thead class="table-light">
                                 <tr>
                                     <th>No</th>
-                                    <th>ID Produksi</th>
+                                    <th>Kode produksi</th>
                                 </tr>
                             </thead>
 
@@ -139,7 +139,7 @@
                                 @forelse ($produk->produksis as $produksi)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $produksi->id_produksi }}</td>
+                                        <td>{{ $produksi->kode_produksi }}</td>
                                     </tr>
                                 @empty
                                     <tr>

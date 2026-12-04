@@ -38,29 +38,29 @@
 
                     <div class="row">
 
-                        {{-- ID Produksi --}}
+                        {{-- Kode produksi --}}
                         <div class="col-md-6 mb-3">
-                            <label for="id_produksi" class="form-label fw-semibold">
-                                ID Produksi
+                            <label for="kode_produksi" class="form-label fw-semibold">
+                                Kode produksi
                             </label>
 
-                            <input type="text" class="form-control @error('id_produksi') is-invalid @enderror"
-                                id="id_produksi" name="id_produksi" placeholder="Contoh: #00001"
-                                value="{{ old('id_produksi') }}" maxlength="6">
+                            <input type="text" class="form-control @error('kode_produksi') is-invalid @enderror"
+                                id="kode_produksi" name="kode_produksi" placeholder="Contoh: #00001"
+                                value="{{ old('kode_produksi') }}" maxlength="6">
 
-                            @error('id_produksi')
+                            @error('kode_produksi')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
 
                             <small class="text-muted">
-                                Masukkan ID produksi dengan maksimal 6 karakter.
+                                Masukkan Kode produksi dengan maksimal 6 karakter.
                             </small>
                         </div>
 
-                        {{-- ID Produk --}}
+                        {{-- Kode produk --}}
                         <div class="col-md-6 mb-3">
                             <label for="id_produk" class="form-label fw-semibold">
-                                ID Produk
+                                Kode produk
                             </label>
 
                             <select class="form-select @error('id_produk') is-invalid @enderror" id="id_produk"

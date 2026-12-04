@@ -70,11 +70,11 @@
 
                 <div class="row g-4">
 
-                    {{-- ID PRODUKSI --}}
+                    {{-- KODE PRODUKSI --}}
                     <div class="col-md-6">
-                        <div class="detail-label">ID Produksi</div>
+                        <div class="detail-label">Kode Produksi</div>
                         <div class="detail-value">
-                            {{ $produksi->id_produksi }}
+                            {{ $produksi->kode_produksi }}
                         </div>
                     </div>
 
@@ -86,11 +86,11 @@
                         </div>
                     </div>
 
-                    {{-- ID PRODUK --}}
+                    {{-- KODE PRODUK --}}
                     <div class="col-md-6">
-                        <div class="detail-label">ID Produk</div>
+                        <div class="detail-label">Kode Produk</div>
                         <div class="detail-value">
-                            {{ $produksi->id_produk }}
+                            {{ $produksi->kode_produk }}
                         </div>
                     </div>
 

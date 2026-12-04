@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('produks', function (Blueprint $table) {
             $table->id();
             $table->string('nama_produk');
-            $table->string('id_produk', 4)->unique();
+            $table->string('kode_produk', 4)->unique(); // ubah ke kode
             $table->string('kategori', 50);
             $table->integer('harga');
             $table->timestamps();

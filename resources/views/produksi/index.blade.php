@@ -22,8 +22,8 @@
         }
 
         .table thead th {
-            background-color: #19365f;
-            color: white;
+            background: #19365f !important;
+            color: white !important;
             padding: 15px;
             white-space: nowrap;
         }
@@ -112,18 +112,18 @@
                 <form action="{{ route('produksi.index') }}" method="GET" class="mb-3">
                     <div class="d-flex align-items-center gap-2 flex-nowrap">
 
-                        {{-- PENCARIAN ID PRODUKSI --}}
-                        <input type="text" name="search" class="form-control" placeholder="Cari ID Produksi..."
+                        {{-- PENCARIAN KODE PRODUKSI --}}
+                        <input type="text" name="search" class="form-control" placeholder="Cari Kode produksi..."
                             value="{{ request('search') }}" style="flex: 2; min-width: 0;">
 
-                        {{-- FILTER ID PRODUK --}}
-                        <select name="id_produk" class="form-select" style="flex: 2; min-width: 0;">
-                            <option value="">Semua ID Produk</option>
+                        {{-- FILTER KODE PRODUK --}}
+                        <select name="kode_produk" class="form-select" style="flex: 2; min-width: 0;">
+                            <option value="">Semua Kode produk</option>
 
                             @foreach ($produks as $produk)
-                                <option value="{{ $produk->id_produk }}"
-                                    {{ request('id_produk') == $produk->id_produk ? 'selected' : '' }}>
-                                    {{ $produk->id_produk }} - {{ $produk->nama_produk }}
+                                <option value="{{ $produk->kode_produk }}"
+                                    {{ request('kode_produk') == $produk->kode_produk ? 'selected' : '' }}>
+                                    {{ $produk->kode_produk }} - {{ $produk->nama_produk }}
                                 </option>
                             @endforeach
                         </select>
@@ -140,12 +140,12 @@
 
                 {{-- TABLE --}}
                 <div class="table-responsive">
-                    <table class="table table-bordered table-hover mb-0" id="tableProduksi">
+                    <table id="example" class="table table-bordered table-hover mb-0" id="tableProduksi">
                         <thead>
                             <tr>
                                 <th class="text-center">No</th>
-                                <th>ID Produksi</th>
-                                <th>ID Produk</th>
+                                <th>Kode produksi</th>
+                                <th>Kode produk</th>
                                 <th>Tanggal Produksi</th>
                                 <th>Jumlah Produksi</th>
                                 <th>Shift</th>
@@ -159,11 +159,11 @@
                             @forelse ($produksis as $produksi)
                                 <tr>
                                     <td class="text-center">
-                                        {{ $produksis->firstItem() + $loop->index }}
+                                        {{ $produksi->id }} {{-- untuk menampikan penomoran yang sebenarnnya --}}
                                     </td>
-                                    <td>{{ $produksi->id_produksi }}</td>
+                                    <td>{{ $produksi->kode_produksi }}</td>
                                     <td class="fw-semibold">
-                                        {{ $produksi->produk->id_produk ?? '-' }}
+                                        {{ $produksi->produk->kode_produk ?? '-' }}
                                     </td>
                                     <td>{{ $produksi->tanggal_produksi }}</td>
                                     <td>{{ number_format($produksi->jumlah_produksi, 0, ',', '.') }}</td>
@@ -210,50 +210,6 @@
 
                     </table>
                 </div>
-            </div>
-
-            {{-- PAGINATION --}}
-            <div class="d-flex justify-content-between align-items-center mt-4 px-4 pb-3">
-
-                {{-- NAVIGASI HALAMAN (KIRI) --}}
-                <nav aria-label="Page navigation">
-                    <ul class="pagination mb-0">
-
-                        {{-- PREVIOUS --}}
-                        <li class="page-item {{ $produksis->onFirstPage() ? 'disabled' : '' }}">
-                            <a class="page-link" href="{{ $produksis->previousPageUrl() ?? '#' }}">
-                                &laquo;
-                            </a>
-                        </li>
-
-                        {{-- NOMOR HALAMAN --}}
-                        @foreach ($produksis->getUrlRange(1, $produksis->lastPage()) as $page => $url)
-                            <li class="page-item {{ $produksis->currentPage() == $page ? 'active' : '' }}">
-                                <a class="page-link" href="{{ $url }}">
-                                    {{ $page }}
-                                </a>
-                            </li>
-                        @endforeach
-
-                        {{-- NEXT --}}
-                        <li class="page-item {{ !$produksis->hasMorePages() ? 'disabled' : '' }}">
-                            <a class="page-link" href="{{ $produksis->nextPageUrl() ?? '#' }}">
-                                &raquo;
-                            </a>
-                        </li>
-
-                    </ul>
-                </nav>
-
-                {{-- JUMLAH DATA (KANAN) --}}
-                <div class="text-secondary small">
-                    Menampilkan
-                    {{ $produksis->firstItem() ?? 0 }}
-                    sampai
-                    {{ $produksis->lastItem() ?? 0 }}
-                    dari {{ $produksis->total() }} data produksi
-                </div>
-
             </div>
         </div>
     </div>

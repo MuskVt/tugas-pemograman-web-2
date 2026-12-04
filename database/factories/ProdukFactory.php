@@ -18,7 +18,7 @@ class ProdukFactory extends Factory
     public function definition(): array
     {
         return [
-            'id_produk' => fake()->unique()->numerify('P###'),
+            'kode_produk' => fake()->unique()->numerify('P###'),
             'nama_produk' => fake()->word(),
             'kategori' => fake()->word(),
             'harga' => fake()->numberBetween(3000, 20000),

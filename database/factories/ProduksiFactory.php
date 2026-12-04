@@ -19,7 +19,7 @@ class ProduksiFactory extends Factory
     public function definition(): array
     {
         return [
-            'id_produksi' => '#' . fake()->unique()->numerify('######'),
+            'kode_produksi' => '#' . fake()->unique()->numerify('######'),
 
             'tanggal_produksi' => $this->faker->dateTimeBetween('-7 days', 'now')->format('Y-m-d'),            
             'jumlah_produksi' => fake()->numberBetween(10, 100),
@@ -38,7 +38,7 @@ class ProduksiFactory extends Factory
                 'Terdapat keterlambatan produksi',
                 'Mesin sedang dalam perawatan (maintenance)',
                 ]),
-            'id_produk' => Produk::inRandomOrder()->value('id_produk'),
+            'kode_produk' => Produk::inRandomOrder()->value('kode_produk'),
             
         ];
     }

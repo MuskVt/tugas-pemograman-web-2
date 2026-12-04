@@ -54,18 +54,18 @@
                             @enderror
                         </div>
 
-                        {{-- ID Produk --}}
+                        {{-- Kode Produk --}}
                         <div class="col-md-6 mb-3">
-                            <label for="id_produk" class="form-label fw-semibold">
-                                ID Produk
+                            <label for="kode_produk" class="form-label fw-semibold">
+                                Kode Produk
                             </label>
 
-                            <input type="text" class="form-control @error('id_produk') is-invalid @enderror"
-                                id="id_produk" name="id_produk" placeholder="Contoh: P001"
-                                value="{{ old('id_produk') }}" pattern="P[0-9]{3}" maxlength="4"
-                                title="ID Produk harus diawali P dan diikuti 3 angka">
+                            <input type="text" class="form-control @error('kode_produk') is-invalid @enderror"
+                                id="kode_produk" name="kode_produk" placeholder="Contoh: P001"
+                                value="{{ old('kode_produk') }}" pattern="P[0-9]{3}" maxlength="4"
+                                title="Kode Produk harus diawali P dan diikuti 3 angka">
 
-                            @error('id_produk')
+                            @error('kode_produk')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
 

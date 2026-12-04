@@ -22,8 +22,8 @@
         }
 
         .table thead th {
-            background-color: #19365f;
-            color: white;
+            background: #19365f !important;
+            color: white !important;
             padding: 15px;
             white-space: nowrap;
         }
@@ -112,9 +112,9 @@
                 <form action="{{ route('produk.index') }}" method="GET" class="mb-3">
                     <div class="d-flex align-items-center gap-2 flex-nowrap">
 
-                        {{-- PENCARIAN NAMA / ID PRODUK --}}
+                        {{-- PENCARIAN NAMA / KODE PRODUK --}}
                         <input type="text" name="search" class="form-control"
-                            placeholder="Cari nama atau ID produk..." value="{{ request('search') }}"
+                            placeholder="Cari nama atau kode produk..." value="{{ request('search') }}"
                             style="flex: 2; min-width: 0;">
 
                         {{-- FILTER KATEGORI --}}
@@ -139,12 +139,12 @@
                 {{-- TABLE --}}
                 <div class="table-responsive">
 
-                    <table class="table table-bordered table-hover mb-0" id="tableProduk">
+                    <table id="example" class="table table-bordered table-hover mb-0" id="tableProduk">
 
                         <thead>
                             <tr>
                                 <th class="text-center">No</th>
-                                <th>ID Produk</th>
+                                <th>Kode Produk</th>
                                 <th>Nama Produk</th>
                                 <th>Kategori</th>
                                 <th>Harga</th>
@@ -156,10 +156,10 @@
                             @forelse ($produks as $produk)
                                 <tr>
                                     <td class="text-center">
-                                        {{ $loop->iteration }}
+                                        {{ $produk->id }} // {{-- untuk menampikan penomoran yang sebenarnnya --}}
                                     </td>
 
-                                    <td>{{ $produk->id_produk }}</td>
+                                    <td>{{ $produk->kode_produk }}</td>
                                     <td class="fw-semibold">
                                         {{ $produk->nama_produk }}
                                     </td>
@@ -204,50 +204,6 @@
 
                     </table>
                 </div>
-
-            </div>
-        </div>
-
-        {{-- PAGINATION --}}
-        <div class="d-flex justify-content-between align-items-center mt-4 px-4 pb-3">
-
-            {{-- NAVIGASI HALAMAN (KIRI) --}}
-            <nav aria-label="Page navigation">
-                <ul class="pagination mb-0">
-
-                    {{-- PREVIOUS --}}
-                    <li class="page-item {{ $produks->onFirstPage() ? 'disabled' : '' }}">
-                        <a class="page-link" href="{{ $produks->previousPageUrl() ?? '#' }}">
-                            &laquo;
-                        </a>
-                    </li>
-
-                    {{-- NOMOR HALAMAN --}}
-                    @foreach ($produks->getUrlRange(1, $produks->lastPage()) as $page => $url)
-                        <li class="page-item {{ $produks->currentPage() == $page ? 'active' : '' }}">
-                            <a class="page-link" href="{{ $url }}">
-                                {{ $page }}
-                            </a>
-                        </li>
-                    @endforeach
-
-                    {{-- NEXT --}}
-                    <li class="page-item {{ !$produks->hasMorePages() ? 'disabled' : '' }}">
-                        <a class="page-link" href="{{ $produks->nextPageUrl() ?? '#' }}">
-                            &raquo;
-                        </a>
-                    </li>
-
-                </ul>
-            </nav>
-
-            {{-- JUMLAH DATA (KANAN) --}}
-            <div class="text-secondary small">
-                Menampilkan
-                {{ $produks->firstItem() ?? 0 }}
-                sampai
-                {{ $produks->lastItem() ?? 0 }}
-                dari {{ $produks->total() }} data produk
             </div>
         </div>
     </div>

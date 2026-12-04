@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Produk;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 
@@ -18,7 +17,7 @@ class ProdukSeeder extends Seeder
         Produk::factory()->createMany([
             [
                 // baris 1
-                'id_produk' => 'P001',
+                'kode_produk' => 'P001',
                 'nama_produk' => 'Air mineral',
                 'kategori' => 'Minuman',
                 'harga' => 5000,
@@ -26,7 +25,7 @@ class ProdukSeeder extends Seeder
 
             [   
                 // baris 2
-                'id_produk' => 'P002',
+                'kode_produk' => 'P002',
                 'nama_produk' => 'Mi instan',
                 'kategori' => 'Makanan',
                 'harga' => 3500,
@@ -34,7 +33,7 @@ class ProdukSeeder extends Seeder
 
             [
                 // baris 3
-                'id_produk' => 'P003',
+                'kode_produk' => 'P003',
                 'nama_produk' => 'Sabun mandi',
                 'kategori' => 'Perawatan tubuh',
                 'harga' => 8000,
@@ -42,7 +41,7 @@ class ProdukSeeder extends Seeder
 
             [
                 // baris 4
-                'id_produk' => 'P004',
+                'kode_produk' => 'P004',
                 'nama_produk' => 'Minyak goreng',
                 'kategori' => 'Bahan pokok',
                 'harga' => 18000,
@@ -50,7 +49,7 @@ class ProdukSeeder extends Seeder
 
             [
                 // baris 5
-                'id_produk' => 'P005',
+                'kode_produk' => 'P005',
                 'nama_produk' => 'Minuman',
                 'kategori' => 'Minuman',
                 'harga' => 7000,

@@ -15,15 +15,15 @@ return new class extends Migration
         Schema::create('produksis', function (Blueprint $table) {
             $table->id();
 
-            $table->string('id_produksi', 6)->unique();
+            $table->string('kode_produksi', 6)->unique(); // ubah ke kode
             $table->date('tanggal_produksi');
             $table->integer('jumlah_produksi');
             $table->string('shift');
             $table->string('status');
             $table->text('catatan_produksi')->nullable();
-            $table->string('id_produk');
-            $table->foreign('id_produk')  // disini pembuatan id produk jadi fk agar jika ada data produk terhapus maka data produksi 
-                    ->references('id_produk')
+            $table->string('kode_produk'); // ubah ke kode
+            $table->foreign('kode_produk')  // disini pembuatan id produk jadi fk agar jika ada data produk terhapus maka data produksi 
+                    ->references('kode_produk')
                     ->on('produks')
                     ->cascadeOnDelete();
 

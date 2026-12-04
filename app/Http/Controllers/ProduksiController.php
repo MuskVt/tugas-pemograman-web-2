@@ -16,30 +16,28 @@ class ProduksiController extends Controller
     public function index(Request $request)
     {
         $search = $request->search;
-        $id_produk = $request->id_produk;
+        $kode_produk = $request->kode_produk;
         $produksis = Produksi::with('produk')
 
             // Pencarian berdasarkan ID Produksi
             ->when($search, function ($query, $search) {
-                $query->where('id_produksi', 'like', "%{$search}%");
+                $query->where('kode_produksi', 'like', "%{$search}%");
             })
 
             // Filter berdasarkan ID Produk
-                    ->when($id_produk, function ($query, $id_produk) {
-                        $query->where('id_produk', $id_produk);
+                    ->when($kode_produk, function ($query, $kode_produk) {
+                        $query->where('kode_produk', $kode_produk);
                     })
 
             // Urutkan dan pagination
-            ->latest()
-            ->paginate(15)
-            ->withQueryString();
+            ->latest()->paginate(15)->withQueryString();
 
         return view('produksi.index', [
             'title' => 'Data Produksi',
             'produksis' => $produksis,
 
             // Mengambil daftar ID Produk untuk dropdown
-            'produks' => Produk::orderBy('id_produk', 'asc')->get(),
+            'produks' => Produk::orderBy('kode_produk', 'asc')->get(),
         ]);
     }
 
@@ -64,20 +62,20 @@ class ProduksiController extends Controller
 
     // Validasi data produksi
     $validated = $request->validate([
-            'id_produksi' => 'required|regex:/^#[0-9]{5}$/',
+            'kode_produksi' => 'required|regex:/^#[0-9]{5}$/',
 
             'tanggal_produksi' => 'required|date',
             'jumlah_produksi' => 'required|integer|min:1',
             'shift' => 'required|in:Pagi,Siang,Malam',
             'status' => 'required|in:Direncanakan,Sedang Berlangsung,Selesai',
             'catatan_produksi' => 'required|in:Produksi berjalan normal,Terdapat keterlambatan produksi,Mesin sedang dalam perawatan (maintenance)',
-            'id_produk' => 'required|exists:produks,id_produk',
+            'kode_produk' => 'required|exists:produks,kode_produk',
         ], [
 
             // Pesan ID Produksi
-            'id_produksi.required' => 'ID Produksi tidak boleh kosong',
-            'id_produksi.max' => 'ID Produksi maksimal 6 karakter',
-            'id_produksi.unique' => 'ID Produksi sudah digunakan',
+            'kode_produksi.required' => 'ID Produksi tidak boleh kosong',
+            'kode_produksi.max' => 'ID Produksi maksimal 6 karakter',
+            'kode_produksi.unique' => 'ID Produksi sudah digunakan',
 
             // Pesan Tanggal Produksi
             'tanggal_produksi.required' => 'Tanggal Produksi tidak boleh kosong',
@@ -101,8 +99,8 @@ class ProduksiController extends Controller
             'catatan_produksi.in' => 'Pilihan Status tidak valid',
 
             // Pesan ID Produk
-            'id_produk.required' => 'Produk harus dipilih',
-            'id_produk.exists' => 'Produk yang dipilih tidak ditemukan',
+            'kode_produk.required' => 'Produk harus dipilih',
+            'kode_produk.exists' => 'Produk yang dipilih tidak ditemukan',
 
         ]);
 

@@ -20,7 +20,7 @@ class ProdukController extends Controller
             ->when($search, function ($query, $search) {
                 $query->where(function ($query) use ($search) {
                     $query->where('nama_produk', 'like', "%{$search}%")
-                            ->orWhere('id_produk', 'like', "%{$search}%");
+                            ->orWhere('kode_produk', 'like', "%{$search}%");
                 });
             })
 
@@ -30,7 +30,7 @@ class ProdukController extends Controller
             })
 
             // Urutkan dan pagination
-            ->orderBy('id_produk', 'asc')
+            ->orderBy('kode_produk', 'asc')
             ->paginate(15)
             ->withQueryString();
 
@@ -64,7 +64,7 @@ class ProdukController extends Controller
         // dd($request->all());
         $validated = $request->validate([
             'nama_produk' => 'required|max:25',
-            'id_produk' => 'required|regex:/^P[0-9]{3}$/', // cara bacanya /../ <ini awal dan akhir pola | [0-9] < nilai yang   bisa di isi | {3} = max nilai yang di isi/ pengulangan| $ = akhiri text
+            'kode_produk' => 'required|regex:/^P[0-9]{3}$/', // cara bacanya /../ <ini awal dan akhir pola | [0-9] < nilai yang   bisa di isi | {3} = max nilai yang di isi/ pengulangan| $ = akhiri text
             'kategori' => ['required', 'in:Makanan,Minuman,Perawatan Tubuh,Bahan Pokok,'],
             'harga' => 'required|numeric|min:1',
         ],  [
@@ -76,8 +76,8 @@ class ProdukController extends Controller
             'nama_produk.max' => 'Nama Produk tidak boleh lebih dari :max karakter',
             
             // pesan ID Produk
-            'id_produk.required' => 'ID Produk tidak boleh kosong',
-            'id_produk.regex' => 'ID Produk wajib diawali huruf P dan diikuti 3 angka',
+            'kode_produk.required' => 'ID Produk tidak boleh kosong',
+            'kode_produk.regex' => 'ID Produk wajib diawali huruf P dan diikuti 3 angka',
             
             // pesan kategori
             'kategori.required' => ' harus diisi',
@@ -131,7 +131,7 @@ class ProdukController extends Controller
         // dd($request->all());
         $validated = $request->validate([
             'nama_produk' => 'required|max:25',
-            'id_produk' => 'required|regex:/^P[0-9]{3}$/',
+            'kode_produk' => 'required|regex:/^P[0-9]{3}$/',
             'kategori' => ['required', 'in:Makanan,Minuman,Perawatan Tubuh,Bahan Pokok,'],
             'harga' => 'required|numeric|min:1',
         ],  [
@@ -143,8 +143,8 @@ class ProdukController extends Controller
             'nama_produk.max' => 'Nama Produk tidak boleh lebih dari :max karakter',
             
             // pesan ID Produk
-            'id_produk.required' => 'ID Produk tidak boleh kosong',
-            'id_produk.regex' => 'ID Produk wajib diawali huruf P dan diikuti 3 angka',
+            'kode_produk.required' => 'ID Produk tidak boleh kosong',
+            'kode_produk.regex' => 'ID Produk wajib diawali huruf P dan diikuti 3 angka',
             
             // pesan Kategori
             'kategori.required' => ' harus diisi',
